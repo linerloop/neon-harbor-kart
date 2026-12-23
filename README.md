@@ -1,5 +1,11 @@
 # Neon Harbor Kart
 
+[![make.fun competition](https://make.fun/badge/best-kart-racer-game-20261222-1600.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600)
+[![make.fun rank](https://make.fun/badge/best-kart-racer-game-20261222-1600/linerloop/neon-harbor-kart/rank.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600)
+[![make.fun reward](https://make.fun/badge/best-kart-racer-game-20261222-1600/linerloop/neon-harbor-kart/reward.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600)
+
+Entered in make.fun's [Make the best kart racer game](https://make.fun/bounty/best-kart-racer-game-20261222-1600) competition.
+
 An original top-down kart racer that runs offline in a desktop browser from static
 files. You race 7 AI rivals over 3 laps of a neon-lit harbor circuit: grab item
 crates, drift through corners to charge a boost, dodge oil slicks, and be first

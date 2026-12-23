@@ -22,6 +22,41 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// ---- Neon Harbor Kart entry checks (written for this entry) ----
+// Before handing anything in, confirm the pieces this game ships are actually
+// present beside main.ts, and print a short manifest so a local run shows
+// exactly what will be copied. Missing pieces fail loudly here instead of
+// producing a dossier for an incomplete entry.
+const ENTRY_NAME = 'Neon Harbor Kart';
+const REQUIRED_FILES = ['game/index.html', 'README.md', 'LICENSE', 'shots.json'];
+const SCREENSHOT_NAMES = ['1-start.jpg', '2-play.jpg', '3-end.jpg'];
+
+function verifyEntryFiles(root: string): void {
+  const missing: string[] = [];
+  for (const rel of [...REQUIRED_FILES, ...SCREENSHOT_NAMES.map((n) => `screenshots/${n}`)]) {
+    if (!existsSync(join(root, rel))) missing.push(rel);
+  }
+  if (missing.length > 0) {
+    console.error(`${ENTRY_NAME}: entry is incomplete, missing: ${missing.join(', ')}`);
+    process.exit(1);
+  }
+}
+
+function printEntryManifest(root: string): void {
+  const sizeOf = (rel: string): number => lstatSync(join(root, rel)).size;
+  const kib = (bytes: number): string => `${(bytes / 1024).toFixed(1)} KiB`;
+  console.log(`${ENTRY_NAME} — offline kart racer, 3 laps vs 7 AI rivals`);
+  console.log(`  game/index.html  ${kib(sizeOf('game/index.html'))}`);
+  for (const name of SCREENSHOT_NAMES) {
+    console.log(`  screenshots/${name}  ${kib(sizeOf(`screenshots/${name}`))}`);
+  }
+  const gameFiles = readdirSync(join(root, 'game'));
+  console.log(`  game/ holds ${gameFiles.length} file(s); no network requests, no dependencies`);
+}
+
+verifyEntryFiles(here);
+printEntryManifest(here);
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
@@ -43,6 +78,7 @@ try {
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
+  console.log(`${ENTRY_NAME}: dossier.json written to ${join(out, 'dossier.json')}`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
